@@ -1,0 +1,64 @@
+<nz-layout style="min-height: 100vh;">
+
+  <!-- Sidebar -->
+  <nz-sider 
+    nzCollapsible 
+    [(nzCollapsed)]="isCollapsed"
+    [nzWidth]="220"
+    [nzCollapsedWidth]="70"
+    style="background: #fff;">
+
+    <!-- Logo -->
+    <div class="logo" *ngIf="!isCollapsed">Aarogyaveda</div>
+    <div class="logo-small" *ngIf="isCollapsed">A</div>
+
+    <!-- Menu -->
+    <ul nz-menu nzTheme="light" nzMode="inline" [nzInlineCollapsed]="isCollapsed">
+      <li nz-menu-item routerLink="/dashboard" routerLinkActive="active">
+        <span nz-icon nzType="dashboard"></span>
+        <span class="menu-text">Dashboard</span>
+      </li>
+      <li nz-menu-item routerLink="/opdqueue" routerLinkActive="active">
+        <span nz-icon nzType="team"></span>
+        <span class="menu-text">OPD Queue</span>
+      </li>
+      <li nz-menu-item routerLink="/admission" routerLinkActive="active">
+        <span nz-icon nzType="user-add"></span>
+        <span class="menu-text">Admissions</span>
+      </li>
+      <li nz-menu-item routerLink="/wardmanagement" routerLinkActive="active">
+        <span nz-icon nzType="home"></span>
+        <span class="menu-text">Ward Management</span>
+      </li>
+      <li nz-menu-item routerLink="/billing" routerLinkActive="active">
+        <span nz-icon nzType="file-done"></span>
+        <span class="menu-text">Billing</span>
+      </li>
+      <li nz-menu-item routerLink="/inventory" routerLinkActive="active">
+        <span nz-icon nzType="shopping-cart"></span>
+        <span class="menu-text">Inventory</span>
+      </li>
+      <li nz-menu-item routerLink="/reports" routerLinkActive="active">
+        <span nz-icon nzType="bar-chart"></span>
+        <span class="menu-text">Reports</span>
+      </li>
+    </ul>
+  </nz-sider>
+
+  <!-- Main Layout -->
+  <nz-layout>
+    <!-- Header -->
+    <nz-header style="background: #fff; padding: 0 16px; display: flex; align-items: center;">
+      <button nz-button nzType="text" (click)="isCollapsed = !isCollapsed" class="collapse-btn">
+        <span nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"></span>
+      </button>
+      <span class="header-title" style="margin-left: 16px;">Welcome to Aarogyaveda</span>
+    </nz-header>
+
+    <!-- Content -->
+    <nz-content style="margin: 16px; padding: 24px; background: #fff; min-height: 360px;">
+      <router-outlet></router-outlet>
+    </nz-content>
+  </nz-layout>
+
+</nz-layout>

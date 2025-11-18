@@ -1,0 +1,9 @@
+.opd-card { max-width: 980px; margin: 18px auto; }
+.opd-form .row { display:flex; gap:12px; margin-bottom:12px; }
+.opd-form .row input, .opd-form .row textarea { flex:1; }
+.opd-form .row.small input { flex:1; min-width:120px; }
+.actions { display:flex; gap:8px; margin-top:8px; }
+.prediction { background:#fff7e6; padding:12px; border-radius:6px; }
+.tag.high { color:#fff; background:#f5222d; padding:4px 8px; border-radius:6px; }
+.tag.medium { color:#222; background:#faad14; padding:4px 8px; border-radius:6px; }
+.tag.low { color:#fff; background:#52c41a; padding:4px 8px; border-radius:6px; }

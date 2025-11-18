@@ -1,0 +1,14 @@
+.inventory-container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+nz-table {
+  margin-top: 15px;
+}

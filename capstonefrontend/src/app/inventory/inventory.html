@@ -1,0 +1,126 @@
+<div class="inventory-container">
+  <div class="header">
+    <h2>Inventory Management</h2>
+    <button nz-button nzType="primary" (click)="showModal()">+ Add Item</button>
+  </div>
+
+  <!-- Inventory Table -->
+  <nz-table #basicTable [nzData]="inventoryList" nzBordered>
+    <thead>
+      <tr>
+        <th>Item Name</th>
+        <th>Category</th>
+        <th>Stock Qty</th>
+        <th>Reorder Level</th>
+        <th>Expiry Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of basicTable.data">
+        <td>{{ item.name }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.stockQty }}</td>
+        <td>{{ item.reorderLevel }}</td>
+        <td>{{ item.expiryDate | date: 'dd-MM-yyyy' }}</td>
+        <td>
+          <nz-tag [nzColor]="item.status === 'Available' ? 'green' : 'red'">
+            {{ item.status }}
+          </nz-tag>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <!-- Add Item Modal -->
+  <nz-modal
+    [(nzVisible)]="isVisible"
+    nzTitle="Add Inventory Item"
+    (nzOnCancel)="handleCancel()"
+    (nzOnOk)="handleOk()"
+    nzCentered
+  >
+    <ng-container *nzModalContent>
+      <form nz-form>
+        <nz-form-item>
+          <nz-form-label nzFor="name">Item Name</nz-form-label>
+          <nz-form-control>
+            <input
+              nz-input
+              id="name"
+              name="name"
+              placeholder="Enter item name"
+              [(ngModel)]="newItem.name"
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="category">Category</nz-form-label>
+          <nz-form-control>
+            <input
+              nz-input
+              id="category"
+              name="category"
+              placeholder="Enter category"
+              [(ngModel)]="newItem.category"
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="stockQty">Stock Qty</nz-form-label>
+          <nz-form-control>
+            <input
+              nz-input
+              id="stockQty"
+              name="stockQty"
+              type="number"
+              [(ngModel)]="newItem.stockQty"
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="reorderLevel">Reorder Level</nz-form-label>
+          <nz-form-control>
+            <input
+              nz-input
+              id="reorderLevel"
+              name="reorderLevel"
+              type="number"
+              [(ngModel)]="newItem.reorderLevel"
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="expiryDate">Expiry Date</nz-form-label>
+          <nz-form-control>
+            <nz-date-picker
+              id="expiryDate"
+              name="expiryDate"
+              [(ngModel)]="newItem.expiryDate"
+              nzFormat="dd-MM-yyyy"
+            ></nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="status">Status</nz-form-label>
+          <nz-form-control>
+            <nz-select
+              id="status"
+              name="status"
+              [(ngModel)]="newItem.status"
+              style="width: 100%;"
+            >
+              <nz-option nzValue="Available" nzLabel="Available"></nz-option>
+              <nz-option nzValue="Out of Stock" nzLabel="Out of Stock"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </ng-container>
+  </nz-modal>
+</div>

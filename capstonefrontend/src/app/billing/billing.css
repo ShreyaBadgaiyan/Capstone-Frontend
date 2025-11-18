@@ -1,0 +1,31 @@
+.billing-container {
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.spinner {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+nz-table {
+  width: 100%;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+nz-tag {
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
