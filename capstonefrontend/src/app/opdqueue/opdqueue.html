@@ -1,0 +1,86 @@
+<nz-card nzTitle="OPD Triage & Queue" class="opd-card">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="opd-form">
+
+    <div class="row">
+      <input nz-input formControlName="name" placeholder="Patient name" />
+      <input nz-input type="number" formControlName="age" placeholder="Age" />
+      <input nz-input formControlName="contact" placeholder="Contact" />
+    </div>
+
+    <div class="row">
+      <textarea nz-input formControlName="symptoms" rows="2" placeholder="Symptoms"></textarea>
+    </div>
+
+    <div class="row small">
+      <input nz-input type="number" formControlName="temperature" placeholder="Temp (°C)" />
+      <input nz-input type="number" formControlName="pulse" placeholder="Pulse (bpm)" />
+      <input nz-input type="number" formControlName="spo2" placeholder="SpO₂ (%)" />
+    </div>
+
+    <div class="row small">
+      <input nz-input type="number" formControlName="systolic_bp" placeholder="Systolic BP" />
+      <input nz-input type="number" formControlName="diastolic_bp" placeholder="Diastolic BP" />
+    </div>
+
+    <div class="actions">
+      <button nz-button nzType="primary" type="submit">Add & Predict</button>
+      <button nz-button (click)="form.reset({ age:30 })" type="button">Reset</button>
+    </div>
+
+    <nz-divider></nz-divider>
+
+    <div *ngIf="lastPrediction" class="prediction">
+      <h3>Last prediction</h3>
+      <p><strong>Score:</strong> {{ lastPrediction.predicted_score | number:'1.0-1' }}</p>
+      <p><strong>Triage:</strong>
+        <nz-tag
+          [nzColor]="
+            lastPrediction.triage_level==='high' ? 'red' :
+            lastPrediction.triage_level==='medium' ? 'gold' :
+            'green'
+          "
+        >
+          {{ lastPrediction.triage_level | uppercase }}
+        </nz-tag>
+      </p>
+    </div>
+  </form>
+
+  <nz-divider></nz-divider>
+
+  <h3>Current queue</h3>
+
+  <nz-table [nzData]="queue" nzSize="middle" nzBordered="false">
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Score</th>
+        <th>Triage</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of queue; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.predicted_score | number:'1.0-1' }}</td>
+
+        <td>
+          <nz-tag
+            [nzColor]="p.triage_level==='high'?'red':(p.triage_level==='medium'?'gold':'green')"
+          >
+            {{ p.triage_level }}
+          </nz-tag>
+        </td>
+
+        <td>
+          {{ p.created_at ? (p.created_at | date:'short') : '—' }}
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

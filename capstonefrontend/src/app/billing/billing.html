@@ -1,0 +1,83 @@
+
+
+<div class="billing-container">
+  <div class="header">
+    <h2>Recent Bills</h2>
+    <button nz-button nzType="primary" (click)="showModal()">+ Generate New Bill</button>
+  </div>
+
+  <nz-table #billTable [nzData]="bills" nzBordered>
+    <thead>
+      <tr>
+        <th>Bill ID</th>
+        <th>Patient Name</th>
+        <th>Service Type</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let bill of billTable.data">
+        <td>{{ bill.bill_id }}</td>
+        <td>{{ bill.patient_name }}</td>
+        <td>{{ bill.service_type }}</td>
+        <td>₹{{ bill.total_amount }}</td>
+        <td>
+          
+        </td>
+        <td>{{ bill.date | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <!-- Modal for New Bill -->
+  <nz-modal
+    [(nzVisible)]="isVisible"
+    nzTitle="Generate New Bill"
+    (nzOnCancel)="handleCancel()"
+    (nzOnOk)="handleOk()"
+  >
+    <ng-container *nzModalContent>
+      <form nz-form>
+        <nz-form-item>
+          <nz-form-label nzFor="bill_id">Bill ID</nz-form-label>
+          <nz-form-control>
+            <input nz-input id="bill_id" name="bill_id" [(ngModel)]="newBill.bill_id" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="patient_name">Patient Name</nz-form-label>
+          <nz-form-control>
+            <input nz-input id="patient_name" name="patient_name" [(ngModel)]="newBill.patient_name" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="service_type">Service Type</nz-form-label>
+          <nz-form-control>
+            <input nz-input id="service_type" name="service_type" [(ngModel)]="newBill.service_type" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="total_amount">Total Amount</nz-form-label>
+          <nz-form-control>
+            <input nz-input type="number" id="total_amount" name="total_amount" [(ngModel)]="newBill.total_amount" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzFor="status">Status</nz-form-label>
+          <nz-form-control>
+            <nz-select id="status" name="status" [(ngModel)]="newBill.status">
+              <nz-option nzValue="Paid" nzLabel="Paid"></nz-option>
+              <nz-option nzValue="Pending" nzLabel="Pending"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </ng-container>
+  </nz-modal>
+</div>
